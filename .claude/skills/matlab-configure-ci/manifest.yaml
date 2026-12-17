@@ -1,0 +1,13 @@
+schema-version: 1
+license: https://www.mathworks.com/content/dam/mathworks/license/pmrl/license.md
+scope: cross-product
+version: "1.0"
+human-description: Write, update, and fix GitHub Actions workflows that test and build MATLAB projects.
+matlab-release: ">=R2021a"
+toolkit: matlab-agentic-toolkit
+required-products: []
+optional-products: []
+required-tools: []
+required-skills: []
+
+# Copyright 2026 The MathWorks, Inc.
