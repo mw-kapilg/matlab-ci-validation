@@ -1,0 +1,29 @@
+name: MATLAB Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Run MATLAB Tests
+    runs-on: ubuntu-latest
+    # Private repository only: create a repository secret named
+    # MLM_LICENSE_TOKEN that holds a MATLAB batch licensing token, then
+    # uncomment these lines. Public repositories are licensed automatically.
+    # env:
+    #   MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+
+      - name: Run tests
+        uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: src
+          select-by-folder: tests
