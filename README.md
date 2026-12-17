@@ -12,6 +12,8 @@ addpath("src")
 results = runtests("tests")
 ```
 
+CI runs on GitHub Actions — see `.github/workflows/ci.yml`.
+
 ----
 
 Copyright 2026 The MathWorks, Inc.
