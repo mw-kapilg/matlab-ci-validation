@@ -1,0 +1,23 @@
+name: MATLAB Tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    name: Run MATLAB Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+      # Test and coverage summaries appear in the job summary by default.
+      # The coverage table requires source-folder and no code-coverage-html
+      # or code-coverage-cobertura inputs.
+      - name: Run tests
+        uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: src
+          select-by-folder: tests
