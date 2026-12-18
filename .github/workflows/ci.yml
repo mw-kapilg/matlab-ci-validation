@@ -19,5 +19,7 @@ jobs:
         uses: matlab-actions/run-build@v3
         with:
           tasks: check test
+          build-options: -outputCache
+          cache: true
 
 # Copyright 2026 The MathWorks, Inc.
