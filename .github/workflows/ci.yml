@@ -6,14 +6,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.release }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        release: [R2024b, latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
 
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
         with:
-          release: latest
+          release: ${{ matrix.release }}
 
       - name: Run MATLAB tests
         uses: matlab-actions/run-tests@v3
