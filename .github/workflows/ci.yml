@@ -1,0 +1,35 @@
+name: MATLAB Tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    name: Run MATLAB Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025b
+          cache: true
+      # Test results appear in the job summary by default. Writing a Cobertura
+      # report turns off the summary's coverage table.
+      - name: Run tests
+        uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: src
+          select-by-folder: tests
+          test-results-junit: test-results/results.xml
+          code-coverage-cobertura: code-coverage/coverage.xml
+      - name: Upload test and coverage results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-and-coverage-results
+          path: |
+            test-results/results.xml
+            code-coverage/coverage.xml
+          if-no-files-found: ignore
